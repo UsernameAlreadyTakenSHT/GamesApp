@@ -4,6 +4,6 @@
     <!-- The launch screen shows the whole app icon in its circle, as on the home screen. -->
     <style name="Theme.Games" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">#FFEAD2A8</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#FF4FB37A</item>
     </style>
 </resources>

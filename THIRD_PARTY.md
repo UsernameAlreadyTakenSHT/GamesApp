@@ -12,6 +12,7 @@ piece art are downloaded / copied by those scripts and `art/pieces/README.md`.
 | T1 256x10 distilled network | https://lczero.org (networks-contrib) | GPL-3.0 (Lc0 project) |
 | Maia networks (1100–1900) | https://github.com/CSSLab/maia-chess | GPL-3.0 |
 | Cburnett chess pieces | Wikimedia Commons | GFDL / CC BY-SA 3.0 |
+| Tabler Icons (chess-filled, the launcher icon's pawn) | https://github.com/tabler/tabler-icons | MIT |
 | Antonsusi draughts stones | Wikimedia Commons | Public domain |
 | chesslib | https://github.com/bhlangonijr/chesslib | Apache-2.0 |
 | Reckless 0.9.0 | https://github.com/codedeliveryservice/Reckless | AGPL-3.0 |

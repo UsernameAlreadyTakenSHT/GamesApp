@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    App icon foreground: the chess queen, alone and large. Launchers show the middle 72 of
-    108 dp, often as a circle: a box of two thirds of the icon keeps the crown tips and the
-    base corners inside that circle while the queen fills the icon. It sits 1/108 high
-    because the drawing is slightly bottom-heavy. Insets are fractions, not dp, so the
-    queen keeps its proportions at any size (the launch screen draws the icon at 240 dp).
+    App icon foreground: a pawn, dark on the app's green, in the flat style of MasterClock's
+    knight. A pawn rather than a queen because the app is every board game, not only chess.
+    The pawn is Tabler Icons' chess-filled (MIT), as MasterClock's knight is Tabler's.
+
+    The glyph's 24-unit box is scaled to 45dp around the centre: it reads at the size of
+    MasterClock's knight without its ring, well inside the 66dp a launcher never crops. One opaque
+    shape, so the same drawable serves as the themed (monochrome) icon.
 -->
-<inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@drawable/piece_lq"
-    android:insetLeft="16.67%"
-    android:insetTop="15.74%"
-    android:insetRight="16.67%"
-    android:insetBottom="17.59%" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:scaleX="0.4167"
+        android:scaleY="0.4167">
+        <path
+            android:fillColor="#1D2028"
+            android:pathData="M12 2a4 4 0 0 1 4 4a5.03 5.03 0 0 1 -.438 2.001l.438 -.001a1 1 0 0 1 .117 1.993l-.117 .007h-1.263l1.24 5.79a1 1 0 0 1 -.747 1.184l-.113 .02l-.117 .006h-6a1 1 0 0 1 -.996 -1.093l.018 -.117l1.24 -5.79h-1.262a1 1 0 0 1 -.117 -1.993l.117 -.007h.438a5.154 5.154 0 0 1 -.412 -1.525l-.02 -.259l-.006 -.216a4 4 0 0 1 4 -4z M18 18h-12a1 1 0 0 0 -1 1a2 2 0 0 0 2 2h10a2 2 0 0 0 1.987 -1.768l.011 -.174a1 1 0 0 0 -.998 -1.058z" />
+    </group>
+</vector>
