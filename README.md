@@ -1,10 +1,16 @@
 # Games
 
+> [!WARNING]
+> For transparency: this project is developed with the help of AI (Claude Code). Review the code accordingly before relying on it.
+
+> [!NOTE]
+> Personal project: no store release is planned, releases are published on GitHub only. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
 Offline board games for Android, built with Jetpack Compose. Everything runs on the phone:
 no account, no network, the engines are bundled in the APK.
 
-> Personal project, built with AI assistance (Claude Code). No store release is planned: releases are
-> published here on GitHub only (installable with [Obtainium](https://github.com/ImranR98/Obtainium)).
+<a href="https://github.com/UsernameAlreadyTakenSHT/GamesApp/releases/latest"><img src="branding/get-it-on-github.png" alt="Get it on GitHub" height="55"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium%3A%2F%2Fadd%2Fhttps%3A%2F%2Fgithub.com%2FUsernameAlreadyTakenSHT%2FGamesApp"><img src="branding/get-it-on-obtainium.png" alt="Get it on Obtainium" height="55"></a>
 
 Package: `io.github.usernamealreadytakensht.games` · minSdk 29 · ABIs: `arm64-v8a` (phones), `x86_64` (emulator).
 
@@ -134,7 +140,12 @@ is the depth (1 → 20) or time-based Max. Unit tests cover the geometry of both
 and sepoy directions, fox jump chains, the Asalto fortress, game ends, notation and the
 engine's tactics.
 
-## Building
+## Privacy
+
+Games collects nothing: no analytics, no ads, no trackers, and no network access at all (the
+`INTERNET` permission is removed from the manifest). Settings and saved games stay on the device.
+
+## Build
 
 The Android project builds with Android Studio as usual, **but the engine binaries and
 networks are not committed** (they weigh ~475 MB per ABI). Generate them once with the
@@ -167,10 +178,11 @@ Each script explains its own quirks (cross-files, thread stack sizes, network la
 The build produces one APK per ABI (`app-x86_64-debug.apk` for the emulator,
 `app-arm64-v8a-debug.apk` for a phone).
 
-## Credits and licenses
+## Credits & Licensing
 
 See [THIRD_PARTY.md](THIRD_PARTY.md) for the full table. In short:
 
+- **Logo icon**: pawn from [Tabler Icons](https://github.com/tabler/tabler-icons) (`chess-filled`), MIT License.
 - Engines: [Stockfish](https://github.com/official-stockfish/Stockfish),
   [ShashChess](https://github.com/amchess/ShashChess),
   [Leela Chess Zero](https://github.com/LeelaChessZero/lc0),
@@ -210,4 +222,4 @@ See [THIRD_PARTY.md](THIRD_PARTY.md) for the full table. In short:
   code, with the device's CJK font for the kanji).
 - Rules: [chesslib](https://github.com/bhlangonijr/chesslib) (Apache-2.0).
 
-This app itself is distributed under the GPL-3.0 (see [LICENSE](LICENSE)), as required by the engines it bundles.
+Project licensed under the GPL-3.0 (see [LICENSE](LICENSE)), as required by the engines it bundles.
