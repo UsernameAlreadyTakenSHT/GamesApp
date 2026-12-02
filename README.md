@@ -30,22 +30,27 @@ Package: `io.github.usernamealreadytakensht.games` · minSdk 29 · ABIs: `arm64-
 Picked in two steps: an engine, then a version / network, then a strength setting that
 depends on how the engine can be limited.
 
-| | Engine | Versions / networks | Strength setting | Range |
-|--|--------|--------------------|------------------|-------|
-| <img src="app/src/main/res/drawable-nodpi/logo_stockfish.png" width="64" alt=""> | **Stockfish** | 19 (NNUE), 11 (last classical evaluation) | `UCI_Elo` | 1320–3190 (SF 19), 1350–2850 (SF 11), or Max |
-| <img src="app/src/main/res/drawable-nodpi/logo_shashchess.png" width="64" alt=""> | **ShashChess** 42.3 | Styles: ShashChess (picks its approach from the position), Tal, Capablanca, Petrosian | `UCI_Elo` | 1320–3190, or Max; a Stockfish derivative built on Shashin's theory, same network as Stockfish 19 |
-| <img src="app/src/main/res/drawable-nodpi/logo_lc0.png" width="64" alt=""> | **Leela Chess Zero** 0.32.1 | Bad Gyal 8 (128x10), T1 256x10 distilled | Search nodes per move | 1 → 1000 nodes, or time-based |
-| | | Maia (1100 → 1900, one network per rating) | Human rating | Elo 1100–1900, no search: plays like a human of that level |
-| <img src="app/src/main/res/drawable-nodpi/logo_maia.png" width="64" alt=""> | **Maia 3** (5M) | Transformer exported to ONNX, runs in-process | Human rating | Elo 600–2600, no search: one model imitating any level |
-| <img src="app/src/main/res/drawable-nodpi/logo_rodent.png" width="64" alt=""> | **Rodent V** (Go) | Personalities: Rodent, Tal, Tal (hybrid), Ampere, Chaotic, Hector, Nimzoid | `UCI_Elo` | 800–3000, or Max; each personality has its own style, network and opening book |
-| | **Gaia** 4.4 (Rust) | — | `Skill Level` | Levels 1–19 (about 580 → 2640 Elo by its authors' estimate), or Max; each level is a designed opponent, the low ones overlook moves and hang pieces |
-| <img src="app/src/main/res/drawable-nodpi/logo_reckless.png" width="64" alt=""> | **Reckless** 0.9 (Rust) | — | Search depth | 1 → 20 plies, or time-based |
-| | **PlentyChess** 8.0 (C++) | — | Search depth | 1 → 20 plies, or time-based |
-| | **Berserk** 14 (C) | — | Search depth | 1 → 20 plies, or time-based |
-| <img src="app/src/main/res/drawable-nodpi/logo_c4ke.png" width="64" alt=""> | **c4ke** 3.0 (C++) | — | Search depth | 1 → 20 plies, or time-based; an engine whose compressed source fits in 4 KiB, hand-written evaluation |
-| <img src="app/src/main/res/drawable-nodpi/logo_ice4.png" width="64" alt=""> | **ice4** 6.1 (C++) | — | Search depth | 1 → 20 plies, or time-based; the same feat in 4096 bytes |
-| <img src="app/src/main/res/drawable-nodpi/logo_sunfish.png" width="64" alt=""> | **Sunfish** 2026 | Kotlin port, runs in-process | Search depth | 1 → 20 plies, or time-based |
-| | **Fairy-Stockfish** (Chess960 only; also the shogi opponent) | Stockfish NNUE network (shogi: its own shogi network) | `UCI_Elo` | 500–2850, or Max |
+<table>
+<tr><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_stockfish.png" height="64" alt=""><br><sub>Stockfish</sub></td><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_shashchess.png" height="64" alt=""><br><sub>ShashChess</sub></td><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_lc0.png" height="64" alt=""><br><sub>Leela Chess Zero</sub></td><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_maia.png" height="64" alt=""><br><sub>Maia 3</sub></td><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_rodent.png" height="64" alt=""><br><sub>Rodent V</sub></td><td align="center" width="96"><img src="docs/logos/engine_gaia.svg" height="64" alt=""><br><sub>Gaia</sub></td><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_reckless.png" height="64" alt=""><br><sub>Reckless</sub></td></tr>
+<tr><td align="center" width="96"><img src="docs/logos/engine_plenty.svg" height="64" alt=""><br><sub>PlentyChess</sub></td><td align="center" width="96"><img src="docs/logos/engine_berserk.svg" height="64" alt=""><br><sub>Berserk</sub></td><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_c4ke.png" height="64" alt=""><br><sub>c4ke</sub></td><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_ice4.png" height="64" alt=""><br><sub>ice4</sub></td><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_sunfish.png" height="64" alt=""><br><sub>Sunfish</sub></td><td align="center" width="96"><img src="docs/logos/engine_fairy.svg" height="64" alt=""><br><sub>Fairy-Stockfish</sub></td></tr>
+</table>
+
+| Engine | Versions / networks | Strength setting | Range |
+|--------|--------------------|------------------|-------|
+| **Stockfish** | 19 (NNUE), 11 (last classical evaluation) | `UCI_Elo` | 1320–3190 (SF 19), 1350–2850 (SF 11), or Max |
+| **ShashChess** 42.3 | Styles: ShashChess (picks its approach from the position), Tal, Capablanca, Petrosian | `UCI_Elo` | 1320–3190, or Max; a Stockfish derivative built on Shashin's theory, same network as Stockfish 19 |
+| **Leela Chess Zero** 0.32.1 | Bad Gyal 8 (128x10), T1 256x10 distilled | Search nodes per move | 1 → 1000 nodes, or time-based |
+| | Maia (1100 → 1900, one network per rating) | Human rating | Elo 1100–1900, no search: plays like a human of that level |
+| **Maia 3** (5M) | Transformer exported to ONNX, runs in-process | Human rating | Elo 600–2600, no search: one model imitating any level |
+| **Rodent V** (Go) | Personalities: Rodent, Tal, Tal (hybrid), Ampere, Chaotic, Hector, Nimzoid | `UCI_Elo` | 800–3000, or Max; each personality has its own style, network and opening book |
+| **Gaia** 4.4 (Rust) | — | `Skill Level` | Levels 1–19 (about 580 → 2640 Elo by its authors' estimate), or Max; each level is a designed opponent, the low ones overlook moves and hang pieces |
+| **Reckless** 0.9 (Rust) | — | Search depth | 1 → 20 plies, or time-based |
+| **PlentyChess** 8.0 (C++) | — | Search depth | 1 → 20 plies, or time-based |
+| **Berserk** 14 (C) | — | Search depth | 1 → 20 plies, or time-based |
+| **c4ke** 3.0 (C++) | — | Search depth | 1 → 20 plies, or time-based; an engine whose compressed source fits in 4 KiB, hand-written evaluation |
+| **ice4** 6.1 (C++) | — | Search depth | 1 → 20 plies, or time-based; the same feat in 4096 bytes |
+| **Sunfish** 2026 | Kotlin port, runs in-process | Search depth | 1 → 20 plies, or time-based |
+| **Fairy-Stockfish** (Chess960 only; also the shogi opponent) | Stockfish NNUE network (shogi: its own shogi network) | `UCI_Elo` | 500–2850, or Max |
 
 Chess960 rules are chesslib's move generation plus Fischer-random castling written for this
 app (`game/ChessSession.kt`: chesslib 1.3.x gets 960 castling wrong), checked by perft against
@@ -71,11 +76,15 @@ sliver of UCI (no `go depth`, no `go movetime`), so `TinyUciEngine` runs every s
 
 None of them has a rating limiter, so strength is a search depth (1 → 20) or time-based Max.
 
-| | Engine | Rules | Notes |
-|--|--------|-------|-------|
-| | **Scan** 3.1 (C++) | International | Fabien Letouzey's computer-olympiad champion, over the Hub protocol (Scan's `protocol.txt`). Ships with its opening book and evaluation weights (~11 MB), no endgame bitbases. Book randomness on for variety. |
-| | **Moby Dam** (C) | International | Harm Jetten's engine, a notch below Scan, also over Hub. Evaluation tables and book (~1.5 MB). Launched with a 16 MiB transposition table (`-t 20`). |
-| | **Marcher** (C) | English checkers | Collin Kees' engine: alpha-beta with an NNUE evaluation, about KingsRow's strength (−50 Elo at 0.5 s/move by its author's tests). It has no command-line host, so `marcher/cli.c` adds a small stdin/stdout protocol; captures are played one jump per search, continued with the engine's `forced` square. Ships with its own 4-piece endgame database (~18 MB, ~4 MB compressed), generated at build time by the engine's `db_gen.c`. |
+<table>
+<tr><td align="center" width="96"><img src="docs/logos/engine_scan.svg" height="64" alt=""><br><sub>Scan</sub></td><td align="center" width="96"><img src="docs/logos/engine_mobydam.svg" height="64" alt=""><br><sub>Moby Dam</sub></td><td align="center" width="96"><img src="docs/logos/engine_marcher.svg" height="64" alt=""><br><sub>Marcher</sub></td></tr>
+</table>
+
+| Engine | Rules | Notes |
+|--------|-------|-------|
+| **Scan** 3.1 (C++) | International | Fabien Letouzey's computer-olympiad champion, over the Hub protocol (Scan's `protocol.txt`). Ships with its opening book and evaluation weights (~11 MB), no endgame bitbases. Book randomness on for variety. |
+| **Moby Dam** (C) | International | Harm Jetten's engine, a notch below Scan, also over Hub. Evaluation tables and book (~1.5 MB). Launched with a 16 MiB transposition table (`-t 20`). |
+| **Marcher** (C) | English checkers | Collin Kees' engine: alpha-beta with an NNUE evaluation, about KingsRow's strength (−50 Elo at 0.5 s/move by its author's tests). It has no command-line host, so `marcher/cli.c` adds a small stdin/stdout protocol; captures are played one jump per search, continued with the engine's `forced` square. Ships with its own 4-piece endgame database (~18 MB, ~4 MB compressed), generated at build time by the engine's `db_gen.c`. |
 
 Rough feel: depth 1–3 drops material to simple shots, depth 6 is a solid club game, depth
 12+ is far beyond human level.
@@ -93,13 +102,21 @@ Rules are pure Kotlin (`game/morris/Morris.kt`), verified by unit tests (geometr
 removal rules, flying, the Lasker placing phase, game ends, notation). Strength is a search
 depth (1 → 16) or time-based Max.
 
-| | Engine | Notes |
-|--|--------|-------|
-| <img src="app/src/main/res/drawable-nodpi/logo_sanmill.png" width="64" alt=""> | **Sanmill** (Rust) | The engine of the [Sanmill](https://github.com/calcitem/Sanmill) app (`tgf uci`), run as a process over its UCI dialect. Three of its search algorithms are exposed: **MTD(f)** (its default), **Alpha-beta**, and **MCTS** (Monte-Carlo, where the strength setting scales the simulations instead of the depth). The perfect-play database is not shipped. |
+<table>
+<tr><td align="center" width="96"><img src="app/src/main/res/drawable-nodpi/logo_sanmill.png" height="64" alt=""><br><sub>Sanmill</sub></td></tr>
+</table>
+
+| Engine | Notes |
+|--------|-------|
+| **Sanmill** (Rust) | The engine of the [Sanmill](https://github.com/calcitem/Sanmill) app (`tgf uci`), run as a process over its UCI dialect. Three of its search algorithms are exposed: **MTD(f)** (its default), **Alpha-beta**, and **MCTS** (Monte-Carlo, where the strength setting scales the simulations instead of the depth). The perfect-play database is not shipped. |
 
 Rough feel: depth 1–3 misses simple mills, 5–6 is a solid opponent, 10+ is very hard to beat.
 
 ## Hnefatafl variants and opponent
+
+<table>
+<tr><td align="center" width="96"><img src="docs/logos/engine_opentafl.svg" height="64" alt=""><br><sub>OpenTafl</sub></td></tr>
+</table>
 
 | Variant | Board | Escape | Notes |
 |---------|-------|--------|-------|
@@ -124,6 +141,10 @@ maximum depth (1 → 10) or time-based Max. Depth 1–2 overlooks captures, 4 pl
 corner restrictions, a custodial capture, notation and an engine move.
 
 ## Fox games
+
+<table>
+<tr><td align="center" width="96"><img src="docs/logos/engine_reynard.svg" height="64" alt=""><br><sub>Reynard (built in)</sub></td></tr>
+</table>
 
 | Variant | Board | Forces | Notes |
 |---------|-------|--------|-------|
