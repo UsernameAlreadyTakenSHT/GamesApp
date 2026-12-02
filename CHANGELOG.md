@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — 2026-12-02
+
+A maintenance release: the libraries the app is built with, brought up to date; no new feature.
 
 - Libraries updated: Android Gradle plugin 9.5.3, Kotlin 2.5.0, Compose BOM 2026.11.01, Lifecycle 2.11.1, ONNX Runtime 1.32.0, org.json 20260814 (tests only), Gradle 9.9.3. The app is now compiled against API 37.1; nothing changes on the phone.
 
