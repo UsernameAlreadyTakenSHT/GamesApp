@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Libraries updated: Android Gradle plugin 9.5.3, Kotlin 2.5.0, Compose BOM 2026.11.01, Lifecycle 2.11.1, ONNX Runtime 1.32.0, org.json 20260814 (tests only), Gradle 9.9.3. The app is now compiled against API 37.1; nothing changes on the phone.
+
 ## 0.6.1 — 2026-11-21
 
 Fixes from a bug hunt over the whole app; no new feature.
